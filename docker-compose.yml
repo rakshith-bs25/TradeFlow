@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    container_name: tradeflow-db
+    environment:
+      POSTGRES_DB: tradeflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - tradeflow-db-data:/var/lib/postgresql/data
+
+  backend:
+    build: ./tradeflow-app
+    container_name: tradeflow-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tradeflow
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+  frontend:
+    build: ./tradeflow-frontend
+    container_name: tradeflow-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8080
+
+  ai-service:
+    build: ./tradeflow-modules/tradeflow-ai
+    container_name: tradeflow-ai
+    ports:
+      - "8000:8000"
+
+volumes:
+  tradeflow-db-data:

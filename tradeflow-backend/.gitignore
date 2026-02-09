@@ -1,0 +1,46 @@
+# -----------------------------
+# Java / Spring Boot
+# -----------------------------
+*.class
+*.jar
+*.war
+*.iml
+target/
+bin/
+out/
+
+# -----------------------------
+# Maven
+# -----------------------------
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# -----------------------------
+# VS Code
+# -----------------------------
+.vscode/
+*.code-workspace
+
+# -----------------------------
+# Node / React / Vite
+# -----------------------------
+node_modules/
+dist/
+.env
+npm-debug.log
+yarn-error.log
+
+# -----------------------------
+# Docker
+# -----------------------------
+*.log
+docker-compose.override.yml
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
