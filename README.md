@@ -7,6 +7,7 @@ It is designed as a **portfolio-ready project** to showcase backend, frontend, D
 
 ## Project Structure
 tradeflow/
+
 ├── tradeflow-common/
 ├── tradeflow-auth/
 ├── tradeflow-modules/
